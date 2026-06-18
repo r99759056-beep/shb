@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Sithumini 💜</title>
+    <!-- Importing beautiful fonts for English and Sinhala -->
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Sinhala:wght@400;600&family=Poppins:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* Base Premium Styling */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+            height: 100vh;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        /* LAYER 1: Live Animation (Floating Hearts/Orbs) */
+        .animation-layer {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        .bubble {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            animation: float 8s infinite ease-in-out;
+            bottom: -100px;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) scale(1); opacity: 0; }
+            50% { opacity: 1; }
+            100% { transform: translateY(-100vh) scale(1.5); opacity: 0; }
+        }
+
+        /* LAYER 2: The Glass Card */
+        .card-layer {
+            position: relative;
+            z-index: 3;
+            perspective: 1000px; /* Gives the 3D flip effect */
+            width: 90%;
+            max-width: 450px;
+            height: 600px;
+        }
+
+        .card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            transition: transform 1s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            transform-style: preserve-3d;
+            cursor: pointer;
+        }
+
+        .card-layer.open .card-inner {
+            transform: rotateY(180deg);
+        }
+
+        /* Glassmorphism Front Cover */
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.1);
+        }
+
+        .card-front {
+            /* "Bad Glass" / Glassmorphism Effect */
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            color: #d81b60;
+        }
+
+        .card-front h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 1px 1px 2px rgba(255,255,255,0.8);
+        }
+
+        .card-front p {
+            font-size: 1.2rem;
+            color: #ad1457;
+        }
+
+        /* The Pull Tab */
+        .tab {
+            position: absolute;
+            right: -25px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: #d81b60;
+            color: white;
+            padding: 15px 10px;
+            border-radius: 0 10px 10px 0;
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            font-weight: 700;
+            letter-spacing: 2px;
+            box-shadow: 3px 0 10px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: translateY(-50%) scale(1); }
+            50% { transform: translateY(-50%) scale(1.05); }
+            100% { transform: translateY(-50%) scale(1); }
+        }
+
+        /* The Back (Inside the Card) */
+        .card-back {
+            background: rgba(255, 255, 255, 0.95);
+            transform: rotateY(180deg);
+            padding: 30px;
+            overflow-y: auto;
+            border: 1px solid #f8bbd0;
+        }
+
+        /* Sinhala Text Formatting */
+        .sinhala-text {
+            font-family: 'Noto Sans Sinhala', sans-serif;
+            color: #4a001f;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            text-align: justify;
+        }
+
+        .sinhala-text h2 {
+            text-align: center;
+            color: #d81b60;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+        }
+
+        .sinhala-text p {
+            margin-bottom: 15px;
+        }
+
+        .signature {
+            text-align: right;
+            font-weight: 600;
+            margin-top: 20px;
+            color: #d81b60;
+        }
+        
+        /* Custom Scrollbar for the message */
+        .card-back::-webkit-scrollbar {
+            width: 6px;
+        }
+        .card-back::-webkit-scrollbar-thumb {
+            background-color: #f48fb1;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- LAYER 1: Live Animation -->
+    <div class="animation-layer" id="bubbles"></div>
+
+    <!-- LAYER 2: The Glass Card -->
+    <div class="card-layer" onclick="toggleCard()">
+        <div class="card-inner">
+            <!-- Front Cover -->
+            <div class="card-front">
+                <h1>Mine Menka, <br>Sithumini 💜</h1>
+                <p>Touch to open</p>
+                <div class="tab">OPEN ME</div>
+            </div>
+            
+            <!-- Inside Card (The Wish) -->
+            <div class="card-back">
+                <div class="sinhala-text">
+                    <b><h2>මගේ ආදරණීය මැණික (Sithumini),<br>සුබම සුබ උපන්දිනයක් වේවා මගේ වස්තුවට. ❤️</h2></b>
+                    
+                    <b><p>මගේ පණ, මුලින්ම මට ඔයාගෙන් සමාව ඉල්ලන්න ඕනේ. මේ උපන්දිනයට ඔයාට අතින් අල්ලලා gift එකක් දෙන්නවත්, ඔයා ළඟ ඉඳගෙන wish කරන්නවත් මට බැරි වුණා. ඒ ගැන ඇත්තටම මට දුකයි.</p></b>
+                    
+                    <b><p>ඒත් මැණික, gift එකකට වඩා වටින දෙයක් මට ඔයාට දෙන්න පුළුවන්. ඒ තමයි මගේ හදවතේ තියෙන ආදරේ.</p></b>
+                    
+                    <b><p>අදටත් මට මතකයි, ගිය උපන්දිනයේ මම ඔයාට කිව්ව දේ. "දැන් ඔයා අවුරුදු 18ක කෙල්ලෙක්. හැම තීරණයක්ම දෙපාරක් හිතලා ගන්න."</p></b>
+                    
+                    <b><p>මේ අවුරුද්දෙත් මට කියන්න තියෙන්නේ ඒකමයි. මගේ පණ, ඔයාගේ අනාගතය ලස්සන කරගන්න. අපි දෙන්නා එකට දැකපු හීන එකින් එක සැබෑ කරගන්න.</p></b>
+                    
+                    <b><p>අපි තාම මුහුණට මුහුණ හමුවෙලා නැහැ. ඒත් අවුරුදු 5ක් පුරාවට ඔයා මගේ ජීවිතේ ලොකුම ශක්තිය වුණා. මම වැටුණ වෙලාවට මාව නැගිට්ටුවේ ඔයා. මම අඳුරු වුණ වෙලාවට ආලෝකයක් වුණේ ඔයා.</p></b>
+                    
+                    <b><p>ඒ නිසා මම හදවතින්ම ප්‍රාර්ථනා කරනවා, ඔයාගේ හිතේ තියෙන හැම හීනයක්ම එකින් එක සැබෑ වෙන්න කියලා.</p></b>
+                    
+                    <b><p>අදින් පටන් ගන්න මේ අලුත් අවුරුද්ද ඔයාගේ ජීවිතේ ලස්සනම අවුරුද්ද වෙන්න කියලා මම ප්‍රාර්ථනා කරනවා.</p></b>
+                    
+                    <b><p>ඉක්මනටම අපි හමුවෙන දවස එනකම් මම බලාගෙන ඉන්නවා. එදාට මම ඔයාට කියන්න තියෙන ආදරේ වචනවලින් කියන්න බැරි තරම් වැඩියි.</p></b>
+                    
+                    <b><p>බුදු සරණයි මගේ මැණික. 💜</p><b/>
+                    
+                    <div class="signature">
+                        සදාකාලිකව ඔයාගේ පණ,<br>
+                        ~ Sudu(Deumina) ~
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- 1. Card Flip Logic ---
+        function toggleCard() {
+            const card = document.querySelector('.card-layer');
+            card.classList.toggle('open');
+        }
+
+        // --- 2. Live Background Animation Logic ---
+        const bubbleContainer = document.getElementById('bubbles');
+        for (let i = 0; i < 20; i++) {
+            let bubble = document.createElement('div');
+            bubble.classList.add('bubble');
+            bubble.style.left = Math.random() * 100 + 'vw';
+            bubble.style.width = Math.random() * 30 + 10 + 'px';
+            bubble.style.height = bubble.style.width;
+            bubble.style.animationDuration = Math.random() * 5 + 5 + 's';
+            bubble.style.animationDelay = Math.random() * 5 + 's';
+            bubbleContainer.appendChild(bubble);
+        }
+    </script>
+</body>
+</html>
